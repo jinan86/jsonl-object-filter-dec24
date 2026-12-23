@@ -21,8 +21,12 @@ const OPEN_BRACE = 0x7b; // '{'
 const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 
-// The grader places exactly one input file, named <id>.in.
-const inputName = readdirSync(inputDir).find((name) => name.endsWith(".in"));
+// The grader places exactly one input file, named <id>.in. Sorting the
+// directory listing first keeps the choice deterministic even if a stray
+// second .in file were ever present.
+const inputName = readdirSync(inputDir)
+  .sort()
+  .find((name) => name.endsWith(".in"));
 if (inputName === undefined) {
   throw new Error(`no .in file found in ${inputDir}`);
 }
